@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý sản phẩm</title>
+    
+    <link rel="stylesheet" href="../css/style.css" />
+    
+    <link rel="stylesheet" href="../css/category-manager.css" />
+    <link rel="stylesheet" href="../css/product-manager.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <menu id="menu-component" class="menu">
+        <!-- Bây giờ trong HTML không cần có code fix cứng nữa, nó sẽ được load từ JS -->
+      </menu>
+      <div class="main">
+        <header class="header">
+          <span><i class="fa-solid fa-bell"></i></span>
+          <span><img src="../images/Ellipse 6.png" alt=""></span>
+        </header>
+        <main class="main-content">
+          <!-- Phần toolbar -->
+          <div class="toolbar">
+            <h3 class="title">sản phẩm  </h3>
+            <button onclick="handleShowModal()" class="button-add">
+              Thêm mới danh mục
+            </button>
+          </div>
+
+          <!-- Phần chức năng -->
+          <div class="function">
+            <select id="filterCategory">
+              <option value="all">Lọc theo danh mục</option>
+              <option value="phone">Điện thoại</option>
+              <option value="laptop">Laptop</option>
+              <option value="tablet">Máy tính bảng</option>
+            </select>
+          
+            <select id="filterStatus">
+              <option value="all">Lọc theo trạng thái</option>
+              <option value="active">Đang hoạt động</option>
+              <option value="inactive">Ngừng hoạt động</option>
+            </select>
+          
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Tìm kiếm sản phẩm ..."
+            />
+          </div>
+          
+
+          <!-- Phần danh sách -->
+          <table class="product-table" border="1" cellspacing="0" cellpadding="8">
+            <thead>
+              <tr>
+                <th>Mã sản phẩm</th>
+                <th>Tên sản phẩm</th>
+                <th>Danh mục</th>
+                <th>  giá </th>
+                <th> số lượng</th>
+                <th> giảm giá </th>
+                <th>trang thái </th>
+                <th> chức năng </th>
+              </tr>
+            </thead>
+          
+            <tbody id="tbody">
+              <!-- JS render dữ liệu vào đây -->
+            </tbody>
+          </table>
+          
+
+          <!-- Phần phân trang -->
+          <div class="pagination">
+            <button>Prev</button>
+            <button>1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>Next</button>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Modal thêm mới, cập nhật danh mục -->
+    <div class="overlay" style="display: none" id="form-add-category">
+      <form class="form" onsubmit="handleSubmit(event)">
+        <div class="form-header">
+          <h3 class="form-title">Thêm mới san pham </h3>
+          <button onclick="handleCloseModal()" type="button" class="btn-close">
+            X
+          </button>
+        </div>
+        <div class="form-body">
+          <div class="group-form">
+            <div class="options">
+                <div id="options-column">
+                  <label for="">mã sản phẩm </label>
+                  <input type="text" name="" id="">
+                </div>
+                 <div id="options-column">
+                  <label for=""> tên sản phẩm </label>
+                  <input type="text" name="" id="">
+                 </div>
+                <div id="options-column"> 
+                  <label for="">danh muc </label>
+                  <input type="text" name="" id="">
+                </div>
+                <div id="options-column">
+                  <label for="">trạng thái </label>
+                 <div class="status">
+                      <input checked value="active" name="status" type="radio" /> Đang
+                            hoạt động
+                       <input value="inactive" name="status" type="radio" /> Ngừng hoạt
+                              động
+                 </div>
+                </div>
+
+            </div>
+            <div class="Pricesell">
+              <div id="Pricesell-column">
+                <label for="">so luong</label>
+              <input type="number" name="" id="" placeholder="1">
+              </div>
+              <div id="Pricesell-column">
+                <label for="">gia</label>
+              <input type="number" placeholder="10.000.000">
+              </div>
+              <div id="Pricesell-column">
+                <label for="">giam gia</label>
+                <input type="number" name="" id="" placeholder="10">
+
+              </div>
+              
+              
+            </div>
+            <div id="images">
+              <label for="">hinh anh </label>
+              <input type="url" name="" id="" placeholder="https://example.com/image.jpg">
+            </div>
+          </div>
+        </div>
+        <div class="form-footer">
+          <button type="button" onclick="handleCloseModal()" class="btn">
+            Hủy
+          </button>
+          <button class="btn">Thêm</button>
+        </div>
+      </form>
+    </div>
+    
+
+    <!-- Script -->
+    <script src="../js/menu.js"></script>
+    <script src="../js/product-manager.js"></script>
+   
+    <!-- Gán phàn chuỗi HTML vào component -->
+    <script>
+      document.querySelector("#menu-component").innerHTML =
+        renderMenu("product-manager");
+    </script>
+  </body>
+</html>
+

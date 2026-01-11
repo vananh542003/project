@@ -1,0 +1,66 @@
+
+
+
+
+.form{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.options{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 23px;
+    margin: 24px 0; 
+    
+  }
+#options-column{
+    display: flex;
+    flex-direction: column;  
+}
+.Pricesell {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px; 
+    width: 100%;
+  }
+  
+  #Pricesell-column {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  input{
+    height: 44px;
+    margin: 10px 0;
+  
+  }
+ #images{
+    display: flex;
+    flex-direction: column;
+   
+ }
+ .function {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  
+  .function select,
+  .function input ,
+  .button-add{
+    width: 259px;
+    height: 40px;
+  
+    padding: 0 12px;
+    box-sizing: border-box;
+  
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  
+    font-size: 14px;
+    line-height: 40px; 
+  }
+    
+  
